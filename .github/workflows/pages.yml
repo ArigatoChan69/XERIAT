@@ -1,0 +1,57 @@
+name: Verify and publish XERIAT
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xeriat-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          rustup update stable --no-self-update
+          rustup target add wasm32-unknown-unknown
+          rustup component add clippy rustfmt
+          cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings
+      - run: |
+          npm ci
+          npm run lint
+          npm test
+      - name: Install matching WASM bindings
+        run: |
+          curl -fsSL https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/wasm.tgz"
+          tar xzf "$RUNNER_TEMP/wasm.tgz" --strip-components=1 -C "$RUNNER_TEMP" --wildcards '*/wasm-bindgen'
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: npm run build && node tests/traverse.mjs
+      - name: Test production build
+        run: |
+          python3 -m http.server 5173 --directory dist &
+          CHROME=$(which google-chrome) npm run smoke
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: publish
