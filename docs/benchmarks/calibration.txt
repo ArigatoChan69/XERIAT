@@ -1,0 +1,18 @@
+
+running 2 tests
+car 0 times [4.6, 6.183333333333334, 8.3, 11.066666666666666] 80–120 4.88s dry 40.26m wet 65.19m fuel to 120 0.106L
+car 1 times [4.866666666666666, 7.1, 10.216666666666667, 14.533333333333333] 80–120 7.43s dry 39.97m wet 64.45m fuel to 120 0.093L
+test tests::calibration ... ok
+0 cruise 87.9 km/h 6.65 L/100km
+0 minimum bicycle radius 4.50m
+1 cruise 87.6 km/h 6.53 L/100km
+1 minimum bicycle radius 4.17m
+test tests::cruise_and_corner ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,4 @@
+[
+ {"name":"Honda Civic FC","trim":"2020  ·  1.5 TC-P  ·  CVT","dimensions":[4.648,1.799,1.416],"wheelbase":2.7,"track":[1.537,1.553],"mass":1327,"tyre":"235/40ZR18","cc":1498,"kw":127,"nm":220,"tank":47,"target":8.2,"source":"https://www.hondashopmalaysia.com/wp-content/uploads/2020/03/brochureCivic.pdf","estimated":["tank"],"estimate":{"radius":0.318,"cdA":0.59,"idle":760,"minRatio":2.12,"maxRatio":10.1,"efficiency":0.799}},
+ {"name":"Perodua Myvi","trim":"2022  ·  1.5 AV  ·  D-CVT","dimensions":[3.895,1.735,1.515],"wheelbase":2.5,"track":[1.475,1.465],"mass":1025,"tyre":"185/55R15","cc":1496,"kw":76,"nm":137,"tank":36,"target":10.2,"source":"https://perodua.co/wp-content/uploads/2022/03/Perodua-Myvi-2022-Broucher.pdf","estimated":["wheelbase","track"],"estimate":{"radius":0.286,"cdA":0.67,"idle":820,"minRatio":1.94,"maxRatio":11.3,"efficiency":0.772}}
+]
