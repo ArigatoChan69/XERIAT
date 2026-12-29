@@ -8,7 +8,8 @@ import {Traffic} from './traffic'
 import {Drive} from './wasm/xeriat'
 export const view=document.querySelector<HTMLCanvasElement>('#view')!,overlay=document.querySelector<HTMLCanvasElement>('#glass')!
 const ctx=overlay.getContext('2d')!
-export const renderer=new T.WebGLRenderer({canvas:view,antialias:true,powerPreference:'high-performance'})
+function gpu(){const gl=document.createElement('canvas').getContext('webgl2');const ext=gl?.getExtension('WEBGL_debug_renderer_info');const name=ext?String(gl?.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'';gl?.getExtension('WEBGL_lose_context')?.loseContext();return name}
+export const renderer=new T.WebGLRenderer({canvas:view,antialias:!/SwiftShader|llvmpipe/i.test(gpu()),powerPreference:'high-performance'})
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(57,1,.042,2700),sky=atmosphere(scene)
 const beam=new T.SpotLight(0xffefd0,0,95,.45,.6,1.42)
 scene.add(beam,beam.target)
@@ -79,10 +80,10 @@ export function draw(a:Draw){
  const pos=(x:number,y:number,z:number)=>camera.position.copy(local(x,y,z))
  camera.clearViewOffset();camera.fov=a.fov
  if(menu||cam===6){
- const theta=menu&&!garage?.926+Math.sin(t*.12)*.083:angle,dist=menu&&!garage?6.92:7.1*zoom
- pos(Math.sin(theta)*dist,1.47+.16*Math.sin(t*.21),-Math.cos(theta)*dist)
+ const theta=menu&&!garage?.712+Math.sin(t*.12)*.051:angle,dist=menu&&!garage?(8.25*Math.max(1,1.68/camera.aspect)):9.1*zoom
+ pos(Math.sin(theta)*dist,1.59+.11*Math.sin(t*.21),-Math.cos(theta)*dist)
  camera.lookAt(local(0,.746,0));camera.fov=menu?36:49
- if(menu)camera.setViewOffset(innerWidth,innerHeight,-innerWidth*(innerWidth<780?.15:.166),innerHeight*.038,innerWidth,innerHeight)
+ if(menu)camera.setViewOffset(innerWidth,innerHeight,-innerWidth*(innerWidth<780?.15:.166),-innerHeight*.049,innerWidth,innerHeight)
  }else if(cabin){
  pos(.383,cam===1?1.169:1.23,cam===2?.349:.197)
  camera.lookAt(local(.38,cam===7?.99:-.11,-8));camera.fov=cam===2?78:Math.max(67,a.fov)

@@ -26,7 +26,10 @@ fn main() {
     }
     std::fs::write(
         std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("cars.rs"),
-        format!("const CARS:[Spec;2]=[{}];", rows.join(",")),
+        format!(
+            "#[allow(clippy::approx_constant)] const CARS:[Spec;2]=[{}];",
+            rows.join(",")
+        ),
     )
     .unwrap();
 }

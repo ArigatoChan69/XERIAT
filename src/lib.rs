@@ -204,7 +204,7 @@ mod tests {
     }
     #[test]
     fn cruise_and_corner() {
-        for id in 0..2 {
+        for (id, spec) in CARS.iter().enumerate() {
             let mut a = Drive::new(id);
             a.v = 25.;
             let mut liters = 0.;
@@ -232,7 +232,7 @@ mod tests {
             for _ in 0..90 {
                 a.step(0., 0., 1., 1, true, 0., 0., 0., false);
             }
-            let radius = CARS[id].wheelbase / a.steer.tan();
+            let radius = spec.wheelbase / a.steer.tan();
             assert!((3.9..5.).contains(&radius));
             println!("{id} minimum bicycle radius {radius:.2}m");
         }

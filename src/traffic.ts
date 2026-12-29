@@ -1,5 +1,6 @@
 import * as T from 'three'
-import {mat,lit,box,cyl,PI,batch,dispose} from './mesh'
+const mat=(color:string)=>new T.MeshLambertMaterial({color})
+import {lit,box,cyl,PI,batch,dispose} from './mesh'
 import {Frame} from './route'
 import type {Drive} from './wasm/xeriat'
 function vehicle(i:number){

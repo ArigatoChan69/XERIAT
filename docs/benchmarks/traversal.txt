@@ -1,0 +1,40 @@
+{
+  route: 'scenic',
+  car: 0,
+  meters: 533940.1079550202,
+  steps: 1338917,
+  liters: 45.36435967008128,
+  maxOffset: 0.37591875849789785,
+  contacts: 0,
+  pages: 18
+}
+{
+  route: 'scenic',
+  car: 1,
+  meters: 533940.1795746902,
+  steps: 1343948,
+  liters: 42.0323422612263,
+  maxOffset: 0.3536397848076303,
+  contacts: 0,
+  pages: 18
+}
+{
+  route: 'practical',
+  car: 0,
+  meters: 530782.1073885949,
+  steps: 1327435,
+  liters: 44.71957556417515,
+  maxOffset: 0.3803131353472212,
+  contacts: 0,
+  pages: 18
+}
+{
+  route: 'practical',
+  car: 1,
+  meters: 530782.1379941594,
+  steps: 1332313,
+  liters: 41.49108477663164,
+  maxOffset: 0.3541775155602578,
+  contacts: 0,
+  pages: 18
+}

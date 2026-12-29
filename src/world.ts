@@ -1,15 +1,16 @@
 import * as T from 'three'
-import {mat,lit,mesh,box,cyl,rod,surface,PI,batch,label} from './mesh'
+const mat=(color:string,_r=0,_m=0)=>new T.MeshLambertMaterial({color,side:T.DoubleSide})
+import {mat as physical,lit,mesh,box,cyl,rod,surface,PI,batch,label} from './mesh'
 import {Frame} from './route'
 function rng(seed:number){return ()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}}
 function palm(){
  const g=new T.Group(),wood=mat('#72563d'),leaf=mat('#44632d'),lime=mat('#759337')
  cyl(g,wood,.32,3.6,0,.109,7.25,.226,7).rotation.z=-.09
- for(let j=0;j<15;j++){
+ for(let j=0;j<11;j++){
  const a=j*2.4,u=Math.cos(a),v=Math.sin(a),h=j%4*.74,r=3.77-h*.53
  const rows=[]
- for(let k=0;k<=10;k++){
- const t=k/10,b=Math.sin(PI*t)**.61*(k%2?.41:.55),x=.64+u*t*r,z=v*t*r,y=7.13+(h-1.88)*t+1.11*Math.sin(t*PI)
+ for(let k=0;k<=6;k++){
+ const t=k/6,b=Math.sin(PI*t)**.61*(k%2?.41:.55),x=.64+u*t*r,z=v*t*r,y=7.13+(h-1.88)*t+1.11*Math.sin(t*PI)
  rows.push([[x-b*v,y-b*.83,z+b*u],[x,y,z],[x+b*v,y-b*.8,z-b*u]])
  }
  surface(g,j%3?leaf:lime,rows)
@@ -25,7 +26,7 @@ function canopy(){
 export function environment(f:Frame,quality:number){
  const g=new T.Group(),props=new T.Group(),rand=rng(Math.round(f.origin)+73),{origin,range,scale,road}=f
  const city=origin>85000&&origin<113000||origin>road.route.length-9200,mountain=origin>115000&&origin<165000||origin>236000&&origin<445000
- const cement=mat('#adaba0'),stone=mat('#696e6d'),line=mat('#eee6cf'),gold=mat('#efaf39'),iron=mat('#394043'),green=mat('#697840'),glass=mat('#39515c',.28,.36),roof=mat('#913831'),blue=mat('#24567c'),cream=mat('#e5d6b3'),asphalt=mat('#444448'),lamps=lit('#ffde93')
+ const cement=mat('#adaba0'),stone=mat('#696e6d'),line=mat('#eee6cf'),gold=mat('#efaf39'),iron=mat('#394043'),green=mat('#697840'),glass=mat('#39515c',.28,.36),roof=mat('#913831'),blue=mat('#24567c'),cream=mat('#e5d6b3'),asphalt=physical('#444448'),lamps=lit('#ffde93')
  const highway=/^E/.test(road.step(origin)[2])||road.step(origin)[2]==='34'
  const edge=highway?12.8:6.25
  function point(s:number,o:number,h:number){const p=f.at(s,o,h);return [p.x,p.y,p.z]}
@@ -42,8 +43,8 @@ export function environment(f:Frame,quality:number){
  for(const side of [-1,1]){
  const x=side<0?-3.25:edge
  strip(x,x+side*.46,-.01,cement)
- strip(x+side*.46,x+side*(city?19:58),-.096,city?stone:green)
- strip(x+side*(city?19:58),x+side*150,-2.7,green)
+ strip(x+side*.46,x+side*(city?14:21),-.096,city?stone:green)
+ strip(x+side*(city?14:21),x+side*41,-2.7,green)
  }
  if(highway){
  strip(5.49,5.85,.67,cement)
@@ -70,13 +71,13 @@ export function environment(f:Frame,quality:number){
  for(const a of [-1,1])cube(r()<.7?roof:blue,s,o+a*w*.271,floors*3.24+.68,w*.61,.19,13).rotateZ(-a*.34)
  }
  }
- for(let n=0;n<(city?1:mountain?5+quality:3+quality);n++){
- if(city&&i%24!==8||building&&!n||campus&&Math.abs(s)<13&&n===0)continue
+ for(let n=0;n<(city?1:mountain?3+Math.min(quality,3):2+Math.min(quality,3));n++){
+ if(city&&i%24!==8||building&&!n||campus&&s>-27&&s<3&&n===0)continue
  const off=verge+k*(2+r()*3+n*8),idx=city||campus||!mountain&&r()<.57?0:1
  const obj=place(new T.Object3D(),s+r()*6,off,-.21,r()*6.28)
  obj.scale.setScalar((.72+r()*.65)*(n&&mountain?1.65:1));obj.updateMatrix();trees[idx].push(obj.matrix)
  }
- if(i%40===0){
+ if(i%40===0&&!(campus&&Math.abs(s)<30)){
  const o=verge+k*.65
  cube(iron,s,o,4,.108,8,.108)
  if(highway||city||campus){
@@ -108,9 +109,9 @@ export function environment(f:Frame,quality:number){
  for(let a=-10;a<=10;a+=4)cube(cream,s+a,-17,5.25,.37,10.5,.39)
  cube(roof,s,-24,10.89,13,.56,24)
  }
- cube(cream,-10,-6,1.43,1.03,2.86,15)
- cube(blue,-10,-6,2.96,1.18,.22,15.35)
- sign('POLITEKNIK PORT DICKSON',-10,-5.47,1.74,13.74,1.53,'#184275',PI/2)
+ cube(cream,-13,-9,1.43,1.03,2.86,15)
+ cube(blue,-13,-9,2.96,1.18,.22,15.35)
+ sign('POLITEKNIK PORT DICKSON',-13,-8.47,1.74,13.74,1.53,'#184275',PI/2)
  for(const o of [-3.42,6.55]){
  cube(cement,42,o,2.46,.57,4.92,.67);cube(gold,42,o,1.6,.61,.39,.73)
  }
