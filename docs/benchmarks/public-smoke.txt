@@ -1,0 +1,24 @@
+
+> xeriat@0.1.0 smoke
+> node tests/drive.mjs
+
+Car 0 saved at 6.614633262580106 m, audio running
+Car 1 saved at 60007.5430971533 m, audio running
+Arrival OK
+Production weather probe (errors below were deliberately triggered by blocking the weather endpoint)
+Public resources [
+  [ 'index-BjJ6GJje.js', 160629, 608909 ],
+  [ 'index-DnXJ4zVG.css', 2736, 7299 ],
+  [ 'inter-latin-600-normal-Wun7TJiI.woff2', 24336, 24036 ],
+  [ 'inter-latin-400-normal-BUn-TCDi.woff2', 23484, 23184 ],
+  [ 'xeriat_bg-y2roK0TH.wasm', 26851, 67605 ],
+  [ 'manifest.json', 27486, 70616 ],
+  [ 'scenic0.json', 27344, 86541 ],
+  [ 'scenic1.json', 24479, 84695 ],
+  [ '', 777, 746 ]
+] total 318122 973631
+Live result 17:30 MYT　 /　Open-Meteo · 2026-12-29T09:45 MYT
+Failed to load resource: net::ERR_FAILED
+Failed to load resource: net::ERR_FAILED
+Forced outage 17:30 MYT　 /　Dynamic · offline fallback
+quality 2 calls 146

@@ -1,0 +1,207 @@
+{
+  "cpu": "AMD EPYC",
+  "os": "linux 6.18.60-instabox",
+  "browser": "156.0.8078.159",
+  "rows": [
+    {
+      "stage": "Campus",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2267,
+      "fps": 6.18,
+      "meanMs": 161.89,
+      "p50Ms": 167,
+      "p95Ms": 167,
+      "heapMB": 18.83419418334961,
+      "wasmBytes": 1179648,
+      "calls": 70,
+      "triangles": 77228,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Expressway",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2967,
+      "fps": 4.72,
+      "meanMs": 211.9,
+      "p50Ms": 217,
+      "p95Ms": 233,
+      "heapMB": 20.61498260498047,
+      "wasmBytes": 1179648,
+      "calls": 80,
+      "triangles": 72286,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "KLCC",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2917,
+      "fps": 4.8,
+      "meanMs": 208.33,
+      "p50Ms": 200,
+      "p95Ms": 250,
+      "heapMB": 15.87094497680664,
+      "wasmBytes": 1179648,
+      "calls": 85,
+      "triangles": 48588,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Karak",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 5850,
+      "fps": 2.39,
+      "meanMs": 417.84,
+      "p50Ms": 417,
+      "p95Ms": 433,
+      "heapMB": 12.020877838134766,
+      "wasmBytes": 1179648,
+      "calls": 73,
+      "triangles": 72490,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Forest",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 6400,
+      "fps": 2.19,
+      "meanMs": 457.13,
+      "p50Ms": 450,
+      "p95Ms": 483,
+      "heapMB": 11.866146087646484,
+      "wasmBytes": 1179648,
+      "calls": 70,
+      "triangles": 73282,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Monsoon",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2667,
+      "fps": 5.25,
+      "meanMs": 190.47,
+      "p50Ms": 183,
+      "p95Ms": 200,
+      "heapMB": 14.570368766784668,
+      "wasmBytes": 1179648,
+      "calls": 84,
+      "triangles": 75514,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Night",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2950,
+      "fps": 4.75,
+      "meanMs": 210.71,
+      "p50Ms": 217,
+      "p95Ms": 217,
+      "heapMB": 24.850749015808105,
+      "wasmBytes": 1179648,
+      "calls": 80,
+      "triangles": 72286,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Kelantan",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 3017,
+      "fps": 4.64,
+      "meanMs": 215.46,
+      "p50Ms": 217,
+      "p95Ms": 233,
+      "heapMB": 20.88693618774414,
+      "wasmBytes": 1179648,
+      "calls": 80,
+      "triangles": 71216,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Wet city",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2450,
+      "fps": 5.71,
+      "meanMs": 174.99,
+      "p50Ms": 183,
+      "p95Ms": 183,
+      "heapMB": 13.544638633728027,
+      "wasmBytes": 1179648,
+      "calls": 91,
+      "triangles": 27456,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "stage": "Kota Bharu",
+      "quality": "Potato",
+      "size": "960x540",
+      "durationMs": 2850,
+      "fps": 4.91,
+      "meanMs": 203.56,
+      "p50Ms": 200,
+      "p95Ms": 317,
+      "heapMB": 11.202229499816895,
+      "wasmBytes": 1179648,
+      "calls": 86,
+      "triangles": 27256,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "initial": [
+    [
+      "index-FZ3C4seN.js",
+      607181
+    ],
+    [
+      "index-DeCn66XT.css",
+      7174
+    ],
+    [
+      "inter-latin-400-normal-BUn-TCDi.woff2",
+      23184
+    ],
+    [
+      "inter-latin-600-normal-Wun7TJiI.woff2",
+      24036
+    ],
+    [
+      "xeriat_bg-DKa9tBi2.wasm",
+      67407
+    ],
+    [
+      "manifest.json",
+      70616
+    ],
+    [
+      "scenic0.json",
+      86541
+    ],
+    [
+      "scenic1.json",
+      84695
+    ],
+    [
+      "barlow-condensed-latin-600-normal-_W4WZ2RR.woff2",
+      22264
+    ],
+    [
+      "rajdhani-latin-600-normal-BvlozVXR.woff2",
+      15380
+    ],
+    [
+      "scenic0.json",
+      86541
+    ],
+    [
+      "scenic1.json",
+      84695
+    ]
+  ]
+}
