@@ -1,0 +1,5 @@
+# Performance protocol
+
+The supplied target is 30 FPS at 960×540 to 1280×720 on a T450-class laptop. This is an unverified design goal. There is no physical laptop in this test. The release uses instanced trees, merged static meshes, shared material groups, bounded route packs, and tunable local scenery range. The shader cost and world rebuild time still require profiling.
+
+Run the [benchmark script](../../tests/benchmark.mjs) against a production preview. It samples 14 raw browser animation intervals per checkpoint after three warm-up frames. The brief runs represent initial views, with no statistical claim about long play. Median and p95 readings are in milliseconds. The p95 is the slowest frame in these small samples. Browser heap and WebAssembly buffer size exclude GPU allocations, most native allocations and decoded browser resources. Use [raw JSON](../benchmarks/chromium.json) and [CSV](../benchmarks/chromium.csv) for reproduction details. Confidence high for these samples and low for prediction on hardware acceleration.
