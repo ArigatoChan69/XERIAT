@@ -126,7 +126,7 @@ ui.onclick=async e=>{
  case 'start':await start(false,screen==='free');return
  case 'continue':await start(true);return
  case 'return':cfg.checkpoint=routes[cfg.route].checkpoints.length-2;await start(false,true);return
- case 'exit':save();active=false;state=clean();state.on=false;d.free();d=new Drive(cfg.car);road=new Road(routes[cfg.route]);await road.load(0);rebuild(true);openPanel('home');return
+ case 'exit':save();screen='loading';ui.innerHTML='';active=false;weather=new Weather();state=clean();state.on=false;d.free();d=new Drive(cfg.car);road=new Road(routes[cfg.route]);await road.load(0);rebuild(true);openPanel('home');return
  case 'back':back();return
  case 'car':cfg.car=1-cfg.car;vehicle();d.free();d=new Drive(cfg.car);break
  case 'engine':state.on=!state.on;break
@@ -257,7 +257,7 @@ function tick(now:number){
  const running=screen==='drive'
  if(running){
  const f=gfx.frame
- if(Math.abs(state.s-f.origin)>104*f.scale){
+ if(Math.abs(state.s-f.origin)>=120*f.scale){
  if(!road.row(state.s+(range()+32)*scale())||!road.row(state.s-210*scale())){
  notify('Loading road…');road.load(state.s).catch(()=>{notify('Road unavailable · retrying')});requestAnimationFrame(tick);return
  }
