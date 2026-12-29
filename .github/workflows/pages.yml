@@ -26,14 +26,13 @@ jobs:
           cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings
       - run: |
           npm ci
-          npm run lint
           npm test
       - name: Install matching WASM bindings
         run: |
           curl -fsSL https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/wasm.tgz"
           tar xzf "$RUNNER_TEMP/wasm.tgz" --strip-components=1 -C "$RUNNER_TEMP" --wildcards '*/wasm-bindgen'
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - run: npm run build && node tests/traverse.mjs
+      - run: npm run build && npm run lint && node tests/traverse.mjs
       - name: Test production build
         run: |
           python3 -m http.server 5173 --directory dist &
